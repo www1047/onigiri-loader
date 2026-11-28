@@ -110,6 +110,6 @@ That is the complete footprint — nothing else was changed on the system.
 
 | Location | What's in it |
 |---|---|
-| The folder you extracted | the app: `OnigiriLoader.exe` + `_internal\`, plus the READMEs |
+| The folder you extracted | the app: `OnigiriLoader.exe` + its runtime DLLs, plus the READMEs |
 | `%APPDATA%\OnigiriLoader` | everything the app stores: `library\` (your mods), `backup\`, `base\` (saved originals), `merged\`, `state.json` |
 | Your game folder | `onigiri\` (mod content), core files next to `GTA5_Enhanced.exe`, `scripts\` (.NET scripts) |

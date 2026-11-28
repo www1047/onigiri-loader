@@ -6,6 +6,10 @@ __pycache__/
 build/
 dist/
 
+# Nuitka build artifacts
+dist_nuitka/
+*.build/
+
 # Release packages (published via GitHub Releases, not in the repo)
 *.zip
 
