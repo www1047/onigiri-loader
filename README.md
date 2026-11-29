@@ -10,7 +10,7 @@ removes them cleanly when you disable a mod.
 
 ## Download
 
-**v0.5.0** — [OnigiriLoader-win64.zip](https://github.com/www1047/onigiri-loader/releases/download/v0.5.0/OnigiriLoader-win64.zip) · [all releases](https://github.com/www1047/onigiri-loader/releases)
+**v0.5.1** — [OnigiriLoader-win64.zip](https://github.com/www1047/onigiri-loader/releases/download/v0.5.1/OnigiriLoader-win64.zip) · [all releases](https://github.com/www1047/onigiri-loader/releases)
 
 ---
 

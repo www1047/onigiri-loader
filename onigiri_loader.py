@@ -43,7 +43,7 @@ import zipfile
 import zlib
 from pathlib import Path
 
-__version__ = "0.5.0"            # build version (also embedded in the .exe via version_info.txt)
+__version__ = "0.5.1"            # build version (also embedded in the .exe via version_info.txt)
 
 APP_DIR = Path(os.environ.get("APPDATA", str(Path.home()))) / "OnigiriLoader"
 LIB_DIR = APP_DIR / "library"
