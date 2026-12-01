@@ -10,7 +10,7 @@ removes them cleanly when you disable a mod.
 
 ## Download
 
-**v0.5.1** — [OnigiriLoader-win64.zip](https://github.com/www1047/onigiri-loader/releases/download/v0.5.1/OnigiriLoader-win64.zip) · [all releases](https://github.com/www1047/onigiri-loader/releases)
+**v0.5.2** — [OnigiriLoader-win64.zip](https://github.com/www1047/onigiri-loader/releases/download/v0.5.2/OnigiriLoader-win64.zip) · [all releases](https://github.com/www1047/onigiri-loader/releases)
 
 ---
 
@@ -221,3 +221,11 @@ folder** shows them.
 onigiri layout. Files that cannot be placed are reported in the log rather
 than guessed at, and mods shipped as OpenIV `.oiv` packages are not
 supported.
+
+## Credits
+
+- **gr4ssi** — identified and documented the release packaging defect in
+  v0.5.0 and v0.5.1 (assets stored with a multipart upload envelope instead
+  of the archive itself), and independently verified the application's
+  behaviour by static analysis of the binary and the source.
+  [Nexus Mods profile](https://next.nexusmods.com/profile/gr4ssi)

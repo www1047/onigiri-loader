@@ -43,7 +43,7 @@ import zipfile
 import zlib
 from pathlib import Path
 
-__version__ = "0.5.1"            # build version (also embedded in the .exe via version_info.txt)
+__version__ = "0.5.2"            # build version (also embedded in the .exe via version_info.txt)
 
 APP_DIR = Path(os.environ.get("APPDATA", str(Path.home()))) / "OnigiriLoader"
 LIB_DIR = APP_DIR / "library"
@@ -2146,7 +2146,10 @@ def run_gui():
     main = ttk.Frame(root)
     main.pack(side="left", fill="both", expand=True)
 
-    logbox = tk.Text(main, height=9, state="disabled", bg="#1e1e1e", fg="#d4d4d4")
+    logframe = ttk.Frame(main)
+    logbox = tk.Text(logframe, height=9, state="disabled", bg="#1e1e1e", fg="#d4d4d4", wrap="word")
+    log_sb_v = ttk.Scrollbar(logframe, orient="vertical", command=logbox.yview)
+    logbox.configure(yscrollcommand=log_sb_v.set)
 
     def log(msg):
         logbox.config(state="normal")
@@ -2297,11 +2300,16 @@ def run_gui():
     tip(sc_btn, TIPS["scan"])
 
     cols = ("on", "name", "files", "conf")
-    tree = ttk.Treeview(main, columns=cols, show="headings", selectmode="browse")
+    treeframe = ttk.Frame(main)
+    treeframe.pack(fill="both", expand=True, padx=8)
+    tree = ttk.Treeview(treeframe, columns=cols, show="headings", selectmode="browse")
+    tree_sb = ttk.Scrollbar(treeframe, orient="vertical", command=tree.yview)
+    tree.configure(yscrollcommand=tree_sb.set)
     for c, t, w in (("on", "Enabled", 70), ("name", "Mod (load order, top to bottom)", 460),
                     ("files", "Files", 80), ("conf", "Shared files", 90)):
         tree.heading(c, text=t); tree.column(c, width=w, anchor="w")
-    tree.pack(fill="both", expand=True, padx=8)
+    tree_sb.pack(side="right", fill="y")
+    tree.pack(side="left", fill="both", expand=True)
 
     def refresh_list():
         sel = tree.selection()
@@ -2512,6 +2520,27 @@ def run_gui():
             txt.configure(state="disabled")
         render()
 
+    def open_guide():
+        win = tk.Toplevel(root)
+        win.configure(bg=THEME["bg"])
+        set_dark_titlebar(win, THEME["name"] == "dark")
+        win.title("Mod folder layout")
+        win.geometry("720x520")
+        txt = tk.Text(win, wrap="word", bg=THEME["log_bg"], fg=THEME["log_fg"],
+                      insertbackground=THEME["fg"], relief="flat", padx=10, pady=8)
+        sb = ttk.Scrollbar(win, command=txt.yview)
+        txt.configure(yscrollcommand=sb.set)
+        sb.pack(side="right", fill="y")
+        txt.pack(fill="both", expand=True)
+        txt.insert("1.0",
+                   "Mods must use this layout inside the onigiri folder:\n\n"
+                   + topology_text()
+                   + "\n\nafter_level.xml / before_level.xml sit at the top of the onigiri folder."
+                   + "\n.rpf files go in the matching folder. DLC packs go in dlcpacks\\<pack>\\dlc.rpf and are"
+                   + "\nadded to dlclist.xml for you."
+                   + "\n.asi plugins (with their .ini files) and scripts\\ go next to the game exe.")
+        txt.configure(state="disabled")
+
     def open_onigiri():
         p = Path(L.cfg["onigiri_dir"]); p.mkdir(parents=True, exist_ok=True)
         os.startfile(p) if sys.platform == "win32" else subprocess.run(["xdg-open", str(p)])
@@ -2543,14 +2572,7 @@ def run_gui():
                       ("Enable / Disable", toggle), ("Move up", lambda: move(-1)),
                       ("Move down", lambda: move(1)), ("Remove", remove),
                       ("Re-apply", guard(L.apply)), ("Install core files", core),
-                      ("Folder guide", lambda: messagebox.showinfo(
-                          "Mod folder layout",
-                          "Mods must use this layout inside the onigiri folder:\n\n"
-                          + topology_text()
-                          + "\n\nafter_level.xml / before_level.xml sit at the top of the onigiri folder."
-                          + "\n.rpf files go in the matching folder. DLC packs go in dlcpacks\\<pack>\\dlc.rpf and are"
-                          + "\nadded to dlclist.xml for you."
-                          + "\n.asi plugins (with their .ini files) and scripts\\ go next to the game exe.")),
+                      ("Folder guide", open_guide),
                       ("Open onigiri folder", open_onigiri),
                       ("View README", view_readme),
                       ("Open base folder", open_base),
@@ -2560,7 +2582,9 @@ def run_gui():
         btn.pack(side="left", padx=2)
         tip(btn, TIPS["btn"].get(text, ""))
 
-    logbox.pack(fill="x", padx=8, pady=(0, 8))
+    logframe.pack(fill="x", padx=8, pady=(0, 8))
+    log_sb_v.pack(side="right", fill="y")
+    logbox.pack(side="left", fill="both", expand=True)
     tree.bind("<Double-1>", toggle)
     _cols = {"#1": "on", "#2": "name", "#3": "files", "#4": "conf"}
 
